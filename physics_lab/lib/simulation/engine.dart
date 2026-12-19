@@ -27,7 +27,7 @@ class Engine extends ChangeNotifier {
       for(int i=0;i<(lab==Lab.orbit?8:320);i++){
         final r=(lab==Lab.orbit?55+i*29:35+random.nextDouble()*245).toDouble();
         final a=random.nextDouble()*math.pi*2; final d=Offset(math.cos(a),math.sin(a));
-        final speed=math.sqrt(900*particles.first.mass/r)*(lab==Lab.blackHole?.82:1);
+        final speed=math.sqrt(900*particles.first.mass/r)*(lab == Lab.blackHole ? 0.82 : 1.0);
         add(center+d*r,Offset(-d.dy,d.dx)*speed,lab==Lab.orbit?10+random.nextDouble()*20:2+random.nextDouble()*3,Color.lerp(lab.color,Colors.white,random.nextDouble()*.8)!);
       }
     }else if(lab!=Lab.custom){
